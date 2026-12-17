@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Study</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Alpha Study</h1>
+        <p>Мой личный дневник обучения</p>
+    </header>
+
+<section class="roadmap-section">
+    <h2>Учебная дорожная карта</h2>
+
+    <div class="roadmap-tabs">
+        <button data-subject="math">Математика</button>
+        <button data-subject="js">JavaScript</button>
+        <button data-subject="english">Английский</button>
+    </div>
+
+    <div class="roadmap-summary">
+        <h3 id="roadmapTitle"></h3>
+
+        <p id="roadmapProgressText"></p>
+
+        <div class="progress-container">
+            <div id="roadmapProgressBar"></div>
+        </div>
+    </div>
+
+    <div id="roadmapContent"></div>
+</section>
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>Alpha Study</h2>
+        <p>Personal Workspace</p>
+    </div>
+
+    <p class="menu-label">НАВИГАЦИЯ</p>
+
+    <nav class="sidebar-nav">
+
+        <button class="nav-button active" data-page="home">
+            <span>⌂</span> Главная
+        </button>
+<button class="nav-button" data-page="pomodoro">
+    <span>◷</span> Pomodoro
+</button>
+
+
+        <button class="nav-button" data-page="calendar">
+            <span>▦</span> Календарь
+        </button>
+
+        <button class="nav-button" data-page="diary">
+            <span>✎</span> Дневник
+        </button>
+
+        <button class="nav-button" data-page="analytics">
+            <span>▥</span> Статистика
+        </button>
+
+        <button class="nav-button" data-page="roadmap">
+            <span>◎</span> Дорожная карта
+        </button>
+
+        <button class="nav-button" data-page="settings">
+            <span>⚙</span> Настройки
+        </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <div class="avatar">A</div>
+
+        <div>
+            <strong>Alpha</strong>
+            <p>Version 2.0</p>
+        </div>
+
+    </div>
+
+</aside>
+
+    <main>
+
+<section class="analytics">
+    <h2>Статистика обучения</h2>
+
+    <div class="period-buttons">
+        <button data-period="week">Неделя</button>
+        <button data-period="month">Месяц</button>
+        <button data-period="year">Год</button>
+        <button data-period="all">Всё время</button>
+    </div>
+
+    <div class="analytics-grid">
+        <div class="stat-card">
+            <p>Общее время</p>
+            <h2 id="analyticsTotal">0 мин</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Активные дни</p>
+            <h2 id="activeDays">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Выполненные дни</p>
+            <h2 id="completedDays">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Среднее время</p>
+            <h2 id="averageTime">0 мин</h2>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>Распределение времени</h3>
+        <div id="subjectChart"></div>
+    </div>
+
+    <div class="chart-card">
+        <h3>Динамика обучения</h3>
+        <div id="activityChart"></div>
+    </div>
+</section>
+
+
+<section class="calendar-section">
+    <h2>Календарь обучения</h2>
+
+    <div class="calendar-header">
+        <button id="prevMonth">←</button>
+        <h3 id="monthYear"></h3>
+        <button id="nextMonth">→</button>
+    </div>
+
+    <div class="calendar-weekdays">
+        <span>Пн</span>
+        <span>Вт</span>
+        <span>Ср</span>
+        <span>Чт</span>
+        <span>Пт</span>
+        <span>Сб</span>
+        <span>Вс</span>
+    </div>
+
+    <div id="calendarDays"></div>
+
+    <div class="calendar-legend">
+        <span>🟣 День отдыха</span>
+        <span>🟢 Выполнено</span>
+        <span>🟡 Частично</span>
+        <span>🔴 Пропущено</span>
+        <span>⚪ Нет данных</span>
+    </div>
+</section>
+
+        <div class="date-panel">
+    <button id="prevDay">←</button>
+    <input type="date" id="selectedDate">
+    <button id="nextDay">→</button>
+    <button id="today">Сегодня</button>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <p>Время обучения</p>
+        <h2 id="totalTime">0 мин</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Дневная цель</p>
+       <h2 id="dailyGoalDisplay">90 мин</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Выполнение</p>
+        <h2 id="timePercent">0%</h2>
+    </div>
+</div>
+
+<div class="progress-container">
+    <div id="timeProgressBar"></div>
+</div>
+
+<p id="progressText">Выполнено: 0 из 3</p>
+
+<div class="progress-container">
+    <div id="progressBar"></div>
+</div>
+
+        <section class="subject">
+    <h3>Математика</h3>
+
+    <label>
+        <input type="checkbox" id="math">
+        Изучить математику
+    </label>
+
+    <div class="time-input">
+        <label for="mathTime">Время обучения:</label>
+        <input type="number" id="mathTime" min="0" max="1440" step="1" value="0">
+        <span>мин</span>
+    </div>
+</section>
+
+        <section class="subject">
+    <h3>JavaScript</h3>
+
+    <label>
+        <input type="checkbox" id="javascript">
+        Изучить программирование
+    </label>
+
+    <div class="time-input">
+        <label for="javascriptTime">Время обучения:</label>
+        <input type="number" id="javascriptTime" min="0" max="1440" step="1" value="0">
+        <span>мин</span>
+    </div>
+</section>
+
+        <section class="subject">
+    <h3>Английский язык</h3>
+
+    <label>
+        <input type="checkbox" id="english">
+        Изучить английский
+    </label>
+
+    <div class="time-input">
+        <label for="englishTime">Время обучения:</label>
+        <input type="number" id="englishTime" min="0" max="1440" step="1" value="0">
+        <span>мин</span>
+    </div>
+</section>
+
+        <section class="diary">
+            <h2>Дневник обучения</h2>
+            <textarea id="diary" placeholder="Что я сегодня изучил?"></textarea>
+            <button id="save">Сохранить</button>
+        </section>
+   
+<section class="settings-section">
+
+    <h2>Настройки</h2>
+
+    <div class="settings-card">
+
+        
+<h3>Индивидуальные цели</h3>
+
+<div class="subject-goals">
+
+    <label>
+        <span>Математика</span>
+
+        <input type="number"
+               id="mathGoal"
+               min="0"
+               max="1440"
+               value="45">
+
+        <span>мин</span>
+    </label>
+
+    <label>
+        <span>JavaScript</span>
+
+        <input type="number"
+               id="javascriptGoal"
+               min="0"
+               max="1440"
+               value="30">
+
+        <span>мин</span>
+    </label>
+
+    <label>
+        <span>Английский язык</span>
+
+        <input type="number"
+               id="englishGoal"
+               min="0"
+               max="1440"
+               value="15">
+
+        <span>мин</span>
+    </label>
+
+</div>
+
+<div class="total-goal">
+
+    <span>Общая дневная цель</span>
+
+    <strong id="totalGoalPreview">90 мин</strong>
+
+</div>
+
+<input type="hidden" id="goalInput" value="90">
+
+
+        <h3>Дни отдыха</h3>
+
+        <div class="rest-days">
+
+            <label><input type="checkbox" data-rest="1"> Пн</label>
+            <label><input type="checkbox" data-rest="2"> Вт</label>
+            <label><input type="checkbox" data-rest="3"> Ср</label>
+            <label><input type="checkbox" data-rest="4"> Чт</label>
+            <label><input type="checkbox" data-rest="5"> Пт</label>
+            <label><input type="checkbox" data-rest="6"> Сб</label>
+            <label><input type="checkbox" data-rest="0"> Вс</label>
+
+        </div>
+
+        <button id="saveSettings">
+            Сохранить настройки
+        </button>
+
+    </div>
+
+    <div class="settings-card">
+
+        <h3>Резервное копирование</h3>
+
+        <p>
+            Сохраняй резервные копии, чтобы не потерять
+            историю обучения.
+        </p>
+
+        <div class="backup-buttons">
+
+            <button id="exportData">
+                Экспорт данных
+            </button>
+
+            <button id="importData">
+                Импорт данных
+            </button>
+
+        </div>
+
+        <input type="file"
+               id="importFile"
+               accept=".json,application/json"
+               hidden>
+
+    </div>
+
+    <div class="settings-card danger-zone">
+
+        <h3>Удаление данных</h3>
+
+        <p>
+            Все записи, настройки и учебный прогресс
+            будут удалены.
+        </p>
+
+        <button id="resetData">
+            Сбросить все данные
+        </button>
+
+    </div>
+
+    <footer class="app-footer">
+        Alpha Study — Version 2.0
+    </footer>
+
+</section>
+ </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
